@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+<!-- Home Section -->
+    <section id="home-section" class="section active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold mb-3">Share Your Thoughts With The World</h1>
+                <p class="lead mb-4">Join our community of writers and readers. Discover amazing content or create your own.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-light btn-lg px-4">
+                        <i class="fas fa-book-reader me-2"></i>Read Blogs
+                    </button>
+                    <button class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-pen-fancy me-2"></i>Write a Blog
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Posts -->
+        {% include "home/featured_post.html" %}
+
+        <!-- Main Content -->
+        <section class="container mb-5">
+            <div class="row">
+                <!-- Blog Posts Column -->
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Latest Posts</h2>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-sort me-1"></i>Sort By
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Newest First</a></li>
+                                <li><a class="dropdown-item" href="#">Most Popular</a></li>
+                                <li><a class="dropdown-item" href="#">Trending</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 1 -->
+                    <div class="card blog-card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/400x300?text=Blog+1" class="img-fluid h-100" style="object-fit: cover;" alt="Blog Post">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-primary mb-2">Technology</span>
+                                        <small class="text-muted">3 days ago</small>
+                                    </div>
+                                    <h5 class="card-title">Getting Started with React Hooks</h5>
+                                    <p class="card-text">Learn how to simplify your React components using the new Hooks API in this comprehensive tutorial.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/30" class="author-img me-2" alt="Author">
+                                            <small class="text-muted">David Wilson</small>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 1.2k</small>
+                                            <small class="text-muted"><i class="fas fa-comment me-1"></i> 42</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 2 -->
+                    <div class="card blog-card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/400x300?text=Blog+2" class="img-fluid h-100" style="object-fit: cover;" alt="Blog Post">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-success mb-2">Health</span>
+                                        <small class="text-muted">1 week ago</small>
+                                    </div>
+                                    <h5 class="card-title">Meditation Techniques for Stress Relief</h5>
+                                    <p class="card-text">Discover five simple meditation techniques that can help reduce stress and improve mental clarity in just 10 minutes a day.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/30" class="author-img me-2" alt="Author">
+                                            <small class="text-muted">Priya Patel</small>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 2.8k</small>
+                                            <small class="text-muted"><i class="fas fa-comment me-1"></i> 97</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 3 -->
+                    <div class="card blog-card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/400x300?text=Blog+3" class="img-fluid h-100" style="object-fit: cover;" alt="Blog Post">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-warning text-dark mb-2">Finance</span>
+                                        <small class="text-muted">2 weeks ago</small>
+                                    </div>
+                                    <h5 class="card-title">Investing for Beginners in 2023</h5>
+                                    <p class="card-text">A step-by-step guide to start investing with as little as $100, covering stocks, ETFs, and retirement accounts.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/30" class="author-img me-2" alt="Author">
+                                            <small class="text-muted">Robert Johnson</small>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 3.5k</small>
+                                            <small class="text-muted"><i class="fas fa-comment me-1"></i> 124</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Blog pagination">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Sidebar Column -->
+                <div class="col-lg-4">
+                    <!-- Search Widget -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Search</h5>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search for...">
+                                <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Widget -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Categories</h5>
+                            <div class="row">
+                                <div class="col-6">
+                                    <ul class="list-unstyled mb-0">
+                                        <li><a href="#">Technology</a></li>
+                                        <li><a href="#">Travel</a></li>
+                                        <li><a href="#">Food</a></li>
+                                        <li><a href="#">Health</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <ul class="list-unstyled mb-0">
+                                        <li><a href="#">Finance</a></li>
+                                        <li><a href="#">Lifestyle</a></li>
+                                        <li><a href="#">Education</a></li>
+                                        <li><a href="#">Sports</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Popular Posts Widget -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Popular Posts</h5>
+                            <div class="mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://via.placeholder.com/60" alt="Thumbnail" width="60">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mt-0"><a href="#">10 JavaScript Tips You Should Know</a></h6>
+                                        <small class="text-muted">May 5, 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://via.placeholder.com/60" alt="Thumbnail" width="60">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mt-0"><a href="#">Budget Travel in Europe</a></h6>
+                                        <small class="text-muted">April 22, 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://via.placeholder.com/60" alt="Thumbnail" width="60">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mt-0"><a href="#">Morning Routine for Productivity</a></h6>
+                                        <small class="text-muted">April 15, 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Newsletter</h5>
+                            <p class="card-text">Subscribe to receive weekly updates on new posts and special offers.</p>
+                            <form>
+                                <div class="mb-3">
+                                    <input type="email" class="form-control" placeholder="Your email">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>

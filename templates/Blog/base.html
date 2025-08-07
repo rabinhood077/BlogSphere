@@ -1,0 +1,1132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSphere - Share Your Thoughts</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+   
+   
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-section="home">BlogSphere</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="popular">Popular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <!-- Login Button (shown when user is not logged in) -->
+                    <button class="btn btn-outline-light me-2" id="loginBtn">
+                        <i class="fas fa-sign-in-alt btn-icon"></i>Login
+                    </button>
+                    <!-- Register Button (shown when user is not logged in) -->
+                    <button class="btn btn-primary" id="registerBtn">
+                        <i class="fas fa-user-plus btn-icon"></i>Register
+                    </button>
+                    <!-- Logout Button and User Profile (shown when user is logged in) -->
+                    <div class="dropdown d-none" id="userDropdown">
+                        <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown">
+                            <img src="https://via.placeholder.com/30" class="rounded-circle me-1" alt="User"> John Doe
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-pencil-alt me-2"></i>My Posts</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home-section" class="section active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold mb-3">Share Your Thoughts With The World</h1>
+                <p class="lead mb-4">Join our community of writers and readers. Discover amazing content or create your own.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-light btn-lg px-4">
+                        <i class="fas fa-book-reader me-2"></i>Read Blogs
+                    </button>
+                    <button class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-pen-fancy me-2"></i>Write a Blog
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Posts -->
+        <section class="container mb-5">
+            <h2 class="mb-4">Featured Posts</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card featured-card h-100">
+                        <span class="badge category-badge">Technology</span>
+                        <img src="https://via.placeholder.com/600x400?text=Tech+Blog" class="card-img-top" alt="Featured Post">
+                        <div class="card-body">
+                            <h5 class="card-title">The Future of AI in Everyday Life</h5>
+                            <p class="card-text">Exploring how artificial intelligence will transform our daily routines by 2030.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                                <div>
+                                    <small class="text-muted">By Sarah Johnson</small><br>
+                                    <small class="text-muted">May 15, 2023 · 8 min read</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card featured-card h-100">
+                        <span class="badge category-badge" style="background-color: #1cc88a;">Travel</span>
+                        <img src="https://via.placeholder.com/600x400?text=Travel+Blog" class="card-img-top" alt="Featured Post">
+                        <div class="card-body">
+                            <h5 class="card-title">Hidden Gems of Southeast Asia</h5>
+                            <p class="card-text">Discover the less-traveled paths and authentic experiences in Thailand, Vietnam, and Laos.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                                <div>
+                                    <small class="text-muted">By Michael Chen</small><br>
+                                    <small class="text-muted">June 2, 2023 · 12 min read</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card featured-card h-100">
+                        <span class="badge category-badge" style="background-color: #e74a3b;">Food</span>
+                        <img src="https://via.placeholder.com/600x400?text=Food+Blog" class="card-img-top" alt="Featured Post">
+                        <div class="card-body">
+                            <h5 class="card-title">Plant-Based Recipes for Beginners</h5>
+                            <p class="card-text">Simple yet delicious vegan recipes that even meat-lovers will enjoy.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                                <div>
+                                    <small class="text-muted">By Emma Rodriguez</small><br>
+                                    <small class="text-muted">April 28, 2023 · 6 min read</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="container mb-5">
+            <div class="row">
+                <!-- Blog Posts Column -->
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Latest Posts</h2>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-sort me-1"></i>Sort By
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Newest First</a></li>
+                                <li><a class="dropdown-item" href="#">Most Popular</a></li>
+                                <li><a class="dropdown-item" href="#">Trending</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 1 -->
+                    <div class="card blog-card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/400x300?text=Blog+1" class="img-fluid h-100" style="object-fit: cover;" alt="Blog Post">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-primary mb-2">Technology</span>
+                                        <small class="text-muted">3 days ago</small>
+                                    </div>
+                                    <h5 class="card-title">Getting Started with React Hooks</h5>
+                                    <p class="card-text">Learn how to simplify your React components using the new Hooks API in this comprehensive tutorial.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/30" class="author-img me-2" alt="Author">
+                                            <small class="text-muted">David Wilson</small>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 1.2k</small>
+                                            <small class="text-muted"><i class="fas fa-comment me-1"></i> 42</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 2 -->
+                    <div class="card blog-card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/400x300?text=Blog+2" class="img-fluid h-100" style="object-fit: cover;" alt="Blog Post">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-success mb-2">Health</span>
+                                        <small class="text-muted">1 week ago</small>
+                                    </div>
+                                    <h5 class="card-title">Meditation Techniques for Stress Relief</h5>
+                                    <p class="card-text">Discover five simple meditation techniques that can help reduce stress and improve mental clarity in just 10 minutes a day.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/30" class="author-img me-2" alt="Author">
+                                            <small class="text-muted">Priya Patel</small>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 2.8k</small>
+                                            <small class="text-muted"><i class="fas fa-comment me-1"></i> 97</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 3 -->
+                    <div class="card blog-card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://via.placeholder.com/400x300?text=Blog+3" class="img-fluid h-100" style="object-fit: cover;" alt="Blog Post">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-warning text-dark mb-2">Finance</span>
+                                        <small class="text-muted">2 weeks ago</small>
+                                    </div>
+                                    <h5 class="card-title">Investing for Beginners in 2023</h5>
+                                    <p class="card-text">A step-by-step guide to start investing with as little as $100, covering stocks, ETFs, and retirement accounts.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/30" class="author-img me-2" alt="Author">
+                                            <small class="text-muted">Robert Johnson</small>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 3.5k</small>
+                                            <small class="text-muted"><i class="fas fa-comment me-1"></i> 124</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Blog pagination">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Sidebar Column -->
+                <div class="col-lg-4">
+                    <!-- Search Widget -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Search</h5>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search for...">
+                                <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Widget -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Categories</h5>
+                            <div class="row">
+                                <div class="col-6">
+                                    <ul class="list-unstyled mb-0">
+                                        <li><a href="#">Technology</a></li>
+                                        <li><a href="#">Travel</a></li>
+                                        <li><a href="#">Food</a></li>
+                                        <li><a href="#">Health</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <ul class="list-unstyled mb-0">
+                                        <li><a href="#">Finance</a></li>
+                                        <li><a href="#">Lifestyle</a></li>
+                                        <li><a href="#">Education</a></li>
+                                        <li><a href="#">Sports</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Popular Posts Widget -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Popular Posts</h5>
+                            <div class="mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://via.placeholder.com/60" alt="Thumbnail" width="60">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mt-0"><a href="#">10 JavaScript Tips You Should Know</a></h6>
+                                        <small class="text-muted">May 5, 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://via.placeholder.com/60" alt="Thumbnail" width="60">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mt-0"><a href="#">Budget Travel in Europe</a></h6>
+                                        <small class="text-muted">April 22, 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <img src="https://via.placeholder.com/60" alt="Thumbnail" width="60">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mt-0"><a href="#">Morning Routine for Productivity</a></h6>
+                                        <small class="text-muted">April 15, 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Newsletter</h5>
+                            <p class="card-text">Subscribe to receive weekly updates on new posts and special offers.</p>
+                            <form>
+                                <div class="mb-3">
+                                    <input type="email" class="form-control" placeholder="Your email">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories-section" class="section container py-5">
+        <h2 class="mb-4">All Categories</h2>
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Technology" class="card-img-top" alt="Technology">
+                    <div class="card-body">
+                        <h5 class="card-title">Technology</h5>
+                        <p class="card-text">Latest in tech, gadgets, programming, and innovation.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Travel" class="card-img-top" alt="Travel">
+                    <div class="card-body">
+                        <h5 class="card-title">Travel</h5>
+                        <p class="card-text">Destinations, tips, and experiences from around the world.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Food" class="card-img-top" alt="Food">
+                    <div class="card-body">
+                        <h5 class="card-title">Food</h5>
+                        <p class="card-text">Recipes, restaurant reviews, and culinary adventures.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Health" class="card-img-top" alt="Health">
+                    <div class="card-body">
+                        <h5 class="card-title">Health</h5>
+                        <p class="card-text">Fitness, nutrition, mental health, and wellness tips.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Finance" class="card-img-top" alt="Finance">
+                    <div class="card-body">
+                        <h5 class="card-title">Finance</h5>
+                        <p class="card-text">Personal finance, investing, and money management.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Lifestyle" class="card-img-top" alt="Lifestyle">
+                    <div class="card-body">
+                        <h5 class="card-title">Lifestyle</h5>
+                        <p class="card-text">Home, fashion, relationships, and daily living.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Education" class="card-img-top" alt="Education">
+                    <div class="card-body">
+                        <h5 class="card-title">Education</h5>
+                        <p class="card-text">Learning resources, study tips, and academic insights.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card category-card h-100">
+                    <img src="https://via.placeholder.com/300x200?text=Sports" class="card-img-top" alt="Sports">
+                    <div class="card-body">
+                        <h5 class="card-title">Sports</h5>
+                        <p class="card-text">News, analysis, and commentary on sports worldwide.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Section -->
+    <section id="popular-section" class="section container py-5">
+        <h2 class="mb-4">Popular Posts</h2>
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary">Technology</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>The Complete Guide to Web Development in 2023</h3>
+                    <p>Everything you need to know about modern web development frameworks, tools, and best practices. This comprehensive guide covers frontend, backend, and full-stack development approaches.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By Alex Turner</small><br>
+                            <small class="text-muted">May 10, 2023 · 15 min read · 4.8k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-success">Health</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>10-Minute Workouts for Busy Professionals</h3>
+                    <p>Effective exercises you can do anywhere with no equipment to stay fit with a busy schedule. These scientifically-backed routines maximize results in minimal time.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By Maria Garcia</small><br>
+                            <small class="text-muted">April 28, 2023 · 8 min read · 3.2k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-warning text-dark">Finance</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>How to Build Wealth in Your 20s</h3>
+                    <p>Financial strategies young professionals should adopt to secure their financial future. Learn about investing, saving, and smart money habits to establish early.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By James Wilson</small><br>
+                            <small class="text-muted">May 5, 2023 · 12 min read · 2.9k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-danger">Food</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>Meal Prep Ideas for the Entire Week</h3>
+                    <p>Save time and eat healthy with these simple meal preparation techniques and recipes. Includes vegetarian, vegan, and gluten-free options for all dietary needs.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By Sophie Martin</small><br>
+                            <small class="text-muted">April 20, 2023 · 10 min read · 2.5k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <nav aria-label="Popular posts pagination">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Categories</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Technology
+                                <span class="badge bg-primary rounded-pill">142</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Health
+                                <span class="badge bg-success rounded-pill">98</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Finance
+                                <span class="badge bg-warning text-dark rounded-pill">76</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Food
+                                <span class="badge bg-danger rounded-pill">65</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Travel
+                                <span class="badge bg-info rounded-pill">54</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Authors</h5>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">Sarah Johnson</h6>
+                                <small class="text-muted">Tech Writer</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">Michael Chen</h6>
+                                <small class="text-muted">Travel Expert</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">Emma Rodriguez</h6>
+                                <small class="text-muted">Food Blogger</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">David Wilson</h6>
+                                <small class="text-muted">Finance Guru</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="section container py-5">
+        <div class="row">
+            <div class="col-lg-6">
+                <h2 class="mb-4">About BlogSphere</h2>
+                <p class="lead">BlogSphere is a platform for writers and readers to connect, share ideas, and explore diverse perspectives on various topics.</p>
+                <p>Founded in 2020, our mission is to create a community where knowledge is shared freely and creativity is celebrated. We believe everyone has a story to tell or something valuable to teach.</p>
+                <p>Our team of editors and moderators work tirelessly to ensure the content on BlogSphere is informative, engaging, and of the highest quality.</p>
+                <div class="mt-4">
+                    <h5>Our Values</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-primary me-2"></i> Quality content above all</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-primary me-2"></i> Diverse perspectives</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-primary me-2"></i> Community-driven growth</li>
+                        <li class="list-group-item bg-transparent"><i class="fas fa-check-circle text-primary me-2"></i> Continuous learning</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://via.placeholder.com/600x400?text=Our+Team" class="img-fluid rounded" alt="Our Team">
+                <div class="mt-4">
+                    <h5>Our Story</h5>
+                    <p>BlogSphere began as a small project between friends who wanted to create a space for meaningful content. What started as a hobby quickly grew into a vibrant community of thousands of writers and readers worldwide.</p>
+                    <p>Today, we're proud to host content across dozens of categories, with new posts published daily by our growing community of contributors.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h3 class="text-center mb-4">Meet Our Team</h3>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card team-card h-100">
+                        <img src="https://via.placeholder.com/300x200?text=Sarah" class="card-img-top" alt="Sarah Johnson">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Sarah Johnson</h5>
+                            <p class="card-text text-muted">Editor-in-Chief</p>
+                            <div class="social-links">
+                                <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-primary"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card team-card h-100">
+                        <img src="https://via.placeholder.com/300x200?text=Michael" class="card-img-top" alt="Michael Chen">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Michael Chen</h5>
+                            <p class="card-text text-muted">Tech Editor</p>
+                            <div class="social-links">
+                                <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-primary"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card team-card h-100">
+                        <img src="https://via.placeholder.com/300x200?text=Emma" class="card-img-top" alt="Emma Rodriguez">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Emma Rodriguez</h5>
+                            <p class="card-text text-muted">Lifestyle Editor</p>
+                            <div class="social-links">
+                                <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-primary"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card team-card h-100">
+                        <img src="https://via.placeholder.com/300x200?text=David" class="card-img-top" alt="David Wilson">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">David Wilson</h5>
+                            <p class="card-text text-muted">Community Manager</p>
+                            <div class="social-links">
+                                <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-primary"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section container py-5">
+        <div class="row">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h2 class="mb-4">Contact Us</h2>
+                <p class="lead">Have questions or feedback? We'd love to hear from you!</p>
+                <div class="mb-4">
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fas fa-map-marker-alt text-primary mt-1 me-3"></i>
+                        <div>
+                            <h5 class="mb-0">Address</h5>
+                            <p class="mb-0">123 Blog Street, San Francisco, CA 94107</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fas fa-phone-alt text-primary mt-1 me-3"></i>
+                        <div>
+                            <h5 class="mb-0">Phone</h5>
+                            <p class="mb-0">(123) 456-7890</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-envelope text-primary mt-1 me-3"></i>
+                        <div>
+                            <h5 class="mb-0">Email</h5>
+                            <p class="mb-0">info@blogsphere.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-icons">
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Send Us a Message</h5>
+                        <form class="contact-form">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+ <!-- Detailed Post Section (Hidden by default) -->
+    <section id="post-detail-section" class="container py-5" style="display: none;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <button id="close-post-detail" class="btn btn-outline-secondary mb-4">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Posts
+                </button>
+                
+                <article class="post-detail-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="badge bg-primary">Technology</span>
+                        <small class="text-muted"><i class="fas fa-calendar-alt me-1"></i> May 15, 2023</small>
+                    </div>
+                    
+                    <h1 class="mb-4">The Complete Guide to Web Development in 2023</h1>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                        <div>
+                            <h5 class="mb-0">David Wilson</h5>
+                            <small class="text-muted">Tech Writer • 15 min read</small>
+                        </div>
+                    </div>
+                    
+                    <img src="https://via.placeholder.com/800x400?text=Featured+Image" class="img-fluid rounded mb-4" alt="Post Image">
+                    
+                    <div class="post-content">
+                        <p class="lead">Everything you need to know about modern web development frameworks, tools, and best practices in 2023.</p>
+                        
+                        <h2>Introduction</h2>
+                        <p>Web development has evolved dramatically over the past few years. With new frameworks, tools, and methodologies emerging constantly, it can be challenging to keep up with the latest trends and best practices.</p>
+                        
+                        <h2>Frontend Development</h2>
+                        <p>The frontend landscape continues to be dominated by React, Vue, and Angular, but new players like Svelte are gaining traction. Here's what you need to know:</p>
+                        <ul>
+                            <li>React 18's new concurrent features</li>
+                            <li>Vue 3's composition API</li>
+                            <li>The rise of TypeScript</li>
+                        </ul>
+                        
+                        <img src="https://via.placeholder.com/600x300?text=Code+Example" class="img-fluid rounded my-3" alt="Code Example">
+                        
+                        <h2>Backend Development</h2>
+                        <p>Node.js continues to dominate, but Deno is becoming a serious alternative. We're also seeing more interest in:</p>
+                        <ul>
+                            <li>Serverless architectures</li>
+                            <li>GraphQL adoption</li>
+                            <li>Edge computing</li>
+                        </ul>
+                        
+                        <h2>Conclusion</h2>
+                        <p>The web development landscape in 2023 offers more choices than ever before. While this can be overwhelming, it also means developers have the flexibility to choose tools that best fit their needs.</p>
+                    </div>
+                    
+                    <div class="post-footer mt-5 pt-4 border-top">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex">
+                                <button class="btn btn-outline-secondary me-2">
+                                    <i class="fas fa-thumbs-up"></i> Like (248)
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-bookmark"></i> Save
+                                </button>
+                            </div>
+                            <div>
+                                <small class="text-muted me-3"><i class="fas fa-eye me-1"></i> 4.8k views</small>
+                                <small class="text-muted"><i class="fas fa-comment me-1"></i> 42 comments</small>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">About the Author</h5>
+                                <div class="d-flex">
+                                    <img src="https://via.placeholder.com/80" class="rounded-circle me-3" alt="Author">
+                                    <div>
+                                        <h6>David Wilson</h6>
+                                        <p class="text-muted">Senior Web Developer with 10+ years of experience. Specializes in React, Node.js, and cloud architectures.</p>
+                                        <button class="btn btn-outline-primary btn-sm">Follow</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comments-section">
+                            <h5 class="mb-4">Comments (3)</h5>
+                            
+                            <div class="mb-4">
+                                <div class="d-flex mb-3">
+                                    <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="User">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <h6 class="mb-0">Sarah Johnson</h6>
+                                            <small class="text-muted">2 days ago</small>
+                                        </div>
+                                        <p class="mb-2">Great overview of the current landscape! I'd love to see more about WebAssembly in a future post.</p>
+                                        <button class="btn btn-sm btn-link p-0">Reply</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex ms-5 mt-3">
+                                    <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="User">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <h6 class="mb-0">Michael Chen</h6>
+                                            <small class="text-muted">1 day ago</small>
+                                        </div>
+                                        <p class="mb-2">@Sarah Johnson I agree! WebAssembly is becoming increasingly important.</p>
+                                        <button class="btn btn-sm btn-link p-0">Reply</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex mb-4">
+                                <img src="https://via.placeholder.com/40" class="rounded-circle me-3" alt="User">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-0">Emma Rodriguez</h6>
+                                        <small class="text-muted">5 hours ago</small>
+                                    </div>
+                                    <p class="mb-2">What about SvelteKit? It seems to be gaining a lot of traction lately.</p>
+                                    <button class="btn btn-sm btn-link p-0">Reply</button>
+                                </div>
+                            </div>
+                            
+                            <form class="mt-4">
+                                <div class="mb-3">
+                                    <textarea class="form-control" rows="3" placeholder="Add a comment..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Post Comment</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>About BlogSphere</h5>
+                    <p>A platform for writers and readers to connect, share ideas, and explore diverse perspectives on various topics.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#" class="text-white">About</a></li>
+                        <li><a href="#" class="text-white">Categories</a></li>
+                        <li><a href="#" class="text-white">Popular</a></li>
+                        <li><a href="#" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Technology</a></li>
+                        <li><a href="#" class="text-white">Travel</a></li>
+                        <li><a href="#" class="text-white">Food</a></li>
+                        <li><a href="#" class="text-white">Health</a></li>
+                        <li><a href="#" class="text-white">Finance</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to our newsletter for the latest updates and posts.</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <p><i class="fas fa-envelope me-2"></i> info@blogsphere.com</p>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 BlogSphere. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white me-3">Privacy Policy</a>
+                    <a href="#" class="text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-sign-in-alt me-2"></i>Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <p class="mb-0">Don't have an account? <a href="#" id="showRegisterFromLogin" class="text-primary text-decoration-none">Register</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Create an Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="registerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account? <a href="#" id="showLoginFromRegister" class="text-primary text-decoration-none">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src={% static "js/bootstrap.bundle.min.js" %}></script>
+    
+    <script>
+        // DOM elements
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userDropdown = document.getElementById('userDropdown');
+        const showRegisterFromLogin = document.getElementById('showRegisterFromLogin');
+        const showLoginFromRegister = document.getElementById('showLoginFromRegister');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        
+        // Modal instances
+        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+        const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+        
+        // Event listeners
+        loginBtn.addEventListener('click', () => loginModal.show());
+        registerBtn.addEventListener('click', () => registerModal.show());
+        logoutBtn.addEventListener('click', logoutUser);
+        showRegisterFromLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.hide();
+            registerModal.show();
+        });
+        showLoginFromRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.hide();
+            loginModal.show();
+        });
+        
+        // Navigation click handler
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === `${sectionId}-section`) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Simulate login/logout functionality
+        function loginUser() {
+            // In a real app, you would validate credentials first
+            loginBtn.classList.add('d-none');
+            registerBtn.classList.add('d-none');
+            userDropdown.classList.remove('d-none');
+            loginModal.hide();
+        }
+        
+        function logoutUser() {
+            loginBtn.classList.remove('d-none');
+            registerBtn.classList.remove('d-none');
+            userDropdown.classList.add('d-none');
+        }
+        
+        // Form submission handlers
+        document.querySelector('#loginModal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would typically send login data to server
+            loginUser();
+        });
+        
+        document.querySelector('#registerModal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would typically send registration data to server
+            registerModal.hide();
+            alert('Registration successful! Please login.');
+            loginModal.show();
+        });
+    </script>
+</body>
+</html>

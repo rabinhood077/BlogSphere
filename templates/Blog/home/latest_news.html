@@ -1,0 +1,43 @@
+<!-- Blog Post 1 -->
+{% for post in posts %}
+<div class="card blog-card mb-4">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img
+        src="{{ featured_post.featured_image.url }}"
+        class="img-fluid h-100"
+        style="object-fit: cover"
+        alt="Blog Post"
+      />
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <span class="badge bg-primary mb-2">{{ post.Category }}</span>
+          <small class="text-muted">3 days ago</small>
+        </div>
+        <h5 class="card-title">{{ post.title }}</h5>
+        <p class="card-text">{{ post.content }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center">
+            <img
+              src="{{ featured_post.featured_image.url }}"
+              class="author-img me-2"
+              alt="Author"
+            />
+            <small class="text-muted">{{ post.author }}</small>
+          </div>
+          <div>
+            <small class="text-muted me-3"
+              ><i class="fas fa-eye me-1"></i> 1.2k</small
+            >
+            <small class="text-muted"
+              ><i class="fas fa-comment me-1"></i> 42</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %}

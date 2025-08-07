@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+<!-- Popular Section -->
+    <section id="popular-section" class="section container py-5">
+        <h2 class="mb-4">Popular Posts</h2>
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary">Technology</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>The Complete Guide to Web Development in 2023</h3>
+                    <p>Everything you need to know about modern web development frameworks, tools, and best practices. This comprehensive guide covers frontend, backend, and full-stack development approaches.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By Alex Turner</small><br>
+                            <small class="text-muted">May 10, 2023 · 15 min read · 4.8k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-success">Health</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>10-Minute Workouts for Busy Professionals</h3>
+                    <p>Effective exercises you can do anywhere with no equipment to stay fit with a busy schedule. These scientifically-backed routines maximize results in minimal time.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By Maria Garcia</small><br>
+                            <small class="text-muted">April 28, 2023 · 8 min read · 3.2k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-warning text-dark">Finance</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>How to Build Wealth in Your 20s</h3>
+                    <p>Financial strategies young professionals should adopt to secure their financial future. Learn about investing, saving, and smart money habits to establish early.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By James Wilson</small><br>
+                            <small class="text-muted">May 5, 2023 · 12 min read · 2.9k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-post">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-danger">Food</span>
+                        <small class="text-muted"><i class="fas fa-fire me-1"></i> Trending</small>
+                    </div>
+                    <h3>Meal Prep Ideas for the Entire Week</h3>
+                    <p>Save time and eat healthy with these simple meal preparation techniques and recipes. Includes vegetarian, vegan, and gluten-free options for all dietary needs.</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://via.placeholder.com/40" class="author-img me-2" alt="Author">
+                        <div>
+                            <small class="text-muted">By Sophie Martin</small><br>
+                            <small class="text-muted">April 20, 2023 · 10 min read · 2.5k views</small>
+                        </div>
+                    </div>
+                </div>
+
+                <nav aria-label="Popular posts pagination">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Categories</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Technology
+                                <span class="badge bg-primary rounded-pill">142</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Health
+                                <span class="badge bg-success rounded-pill">98</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Finance
+                                <span class="badge bg-warning text-dark rounded-pill">76</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Food
+                                <span class="badge bg-danger rounded-pill">65</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Travel
+                                <span class="badge bg-info rounded-pill">54</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Authors</h5>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">Sarah Johnson</h6>
+                                <small class="text-muted">Tech Writer</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">Michael Chen</h6>
+                                <small class="text-muted">Travel Expert</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">Emma Rodriguez</h6>
+                                <small class="text-muted">Food Blogger</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Author">
+                            <div>
+                                <h6 class="mb-0">David Wilson</h6>
+                                <small class="text-muted">Finance Guru</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
